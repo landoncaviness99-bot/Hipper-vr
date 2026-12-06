@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Horizon Portable OS</title>
+<meta name="description" content="A VR home for phone headsets — floating windows, hand tracking and a 360° world in your browser.">
+<meta name="theme-color" content="#0b0d13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<!-- Loading screen -->
+<section id="boot">
+  <div class="logo">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8fc1ff"/><stop offset="1" stop-color="#c6a8ff"/></linearGradient></defs>
+      <ellipse class="o1" cx="100" cy="60" rx="80" ry="40" fill="none" stroke="url(#lg)" stroke-width="7"/>
+      <ellipse class="o2" cx="100" cy="60" rx="40" ry="20" fill="none" stroke="url(#lg)" stroke-width="7"/></svg>
+  </div>
+  <h1>Horizon Portable OS</h1>
+  <div class="bar"><i id="bootbar"></i></div>
+  <p id="bootmsg">Loading 3D engine</p>
+</section>
+
+<!-- Start screen -->
+<section id="start" hidden>
+  <div class="card">
+    <div class="mark"><svg viewBox="0 0 200 120" aria-hidden="true"><ellipse cx="100" cy="60" rx="80" ry="40" fill="none" stroke="url(#lg)" stroke-width="9"/><ellipse cx="100" cy="60" rx="40" ry="20" fill="none" stroke="url(#lg)" stroke-width="9"/></svg></div>
+    <h2>Horizon Portable OS</h2>
+    <p class="sub">Your VR home, running in Chrome.</p>
+    <button id="vrBtn" class="primary">Start VR</button>
+    <button id="flatBtn">Use in 2D (no headset)</button>
+    <button id="xrBtn" hidden>Enter WebXR headset mode</button>
+    <label class="chk"><input type="checkbox" id="handsChk"> <span>Hand tracking with the camera</span></label>
+    <button id="installBtn" class="ghost" hidden>Install app</button>
+    <ul class="tips">
+      <li>For VR, turn the phone sideways and slide it into your headset after pressing Start VR.</li>
+      <li>Select things by tapping the screen, using the headset button, holding your gaze, or pinching with your hands.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- In-VR overlay controls -->
+<button id="exitVr" class="hud-btn" aria-label="Exit VR">✕ Exit VR</button>
+<div id="flatHud">
+  <button id="menuBtn" class="hud-btn" aria-label="Quick settings">☰ Menu</button>
+  <button id="vrToggle" class="hud-btn" aria-label="Enter VR">⧉ VR</button>
+</div>
+<div id="rotate"><div><b>Turn your phone sideways</b><p>VR mode needs landscape so each eye gets half the screen.</p><button id="rotateGo">Continue anyway</button></div></div>
+<input type="file" id="filepick" hidden>
+<noscript><p style="color:#fff;padding:20px">Horizon Portable OS needs JavaScript.</p></noscript>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/env.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
